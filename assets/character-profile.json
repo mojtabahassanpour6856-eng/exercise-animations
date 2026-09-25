@@ -1,0 +1,20 @@
+{
+  "name": "Form athletic adult",
+  "version": "2.1.0",
+  "heightMeters": 1.82,
+  "subdivisionLevels": 1,
+  "muscleFullness": {
+    "shoulders": 0.12,
+    "upperArms": 0.18,
+    "forearms": 0.07,
+    "thighs": 0.10,
+    "calves": 0.08,
+    "upperTorso": 0.06
+  },
+  "surfaceRefinement": {
+    "pectoralVolume": 0.015,
+    "pectoralCrease": 0.003,
+    "abdominalRelief": 0.004,
+    "lineaAlbaDepth": 0.002
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "validatedAt": "2026-09-10T15:44:28.632486+00:00",
+  "unitTestsPassed": 64,
+  "browserTestsPassed": 27,
+  "files": {
+    "src/contact/spatial-index.ts": "930377e12664b211a308322ca0be8d5fd904daeaa01296a840ba7b58b3db3565",
+    "src/contact/skinning.ts": "e11e3fcda69a5409c815cf069f6427d18bdd61aa82f9c98ba3b03740760c3795",
+    "src/engine/index.ts": "4f9577dfd9d327015f02e99013f618954c1f3d9b7afdf33ab8a4f8f46e1185ef",
+    "src/character/forearm-twist.ts": "b60058b3b6f1418c3fab4f523c73d9c41fc7a2a0a95005b359aba163106b5810",
+    "src/engine/grip-technique.ts": "a5aa09ad38f30c86848449ed141d9f5a981e47f70a6fe228269663eaabc2994d",
+    "src/data/exercises.ts": "eda2d78063e723eb4dce9ff5991881b98269651fea07dd4e5df44974f710ed78",
+    "src/engine/recipe.ts": "0f835525e519a72385ed04d878d29abf1c1405c0c46549106d44e6d52adac358",
+    "src/character/human.ts": "8b473a44c7fe3ddf77d732ac0af21071dc13b6516a2076f02299544ac0ee4244",
+    "src/character/grip.ts": "bf80bdf1b48f4093a4bac47264a87c90f9784b5c4f87e5148f0ca82771086edf",
+    "src/character/proportions.ts": "c190e9bb0d2d91fbb2e4538c14e6d367d837459e7c371e667c2f2eca68146cf9",
+    "src/character/generated/grips.json": "12ab1c90fcc2cc0ccc944ab1ead814102d41ff717f4d5f4d9432cd6c15a1e412",
+    "src/character/generated/figure.bin": "abcca3ea712ddadde2a27c1e51a68685d7201d65d4ad49c60c736e7ea1835927",
+    "src/character/generated/figure.json": "c897b52687b2c8617eaa5a075bba4de499feb685a552316dc810bc3047903585",
+    "src/engine/motion.ts": "75ca77da61394299c57c439c681b94b6fa2d197451c77497f33348fade80dfbf",
+    "src/engine/timing.ts": "3e9d6d82632e90954be223f9c01acd07b2d2391c249af1ca184f8206997d0812",
+    "src/engine/models.ts": "a1858c4301276320e0803445ec9e2eabe92cafe55159e238ea8787251daca31f",
+    "src/engine/equipment-dimensions.ts": "dbad4702ca05bb87a68a1981bae501cb6d024a21acb3ba123633ea7495a91166",
+    "src/engine/scene.ts": "f3268e5af218370ace58d6e288e5613f6caba95ef59bae79f76605303f963817",
+    "src/engine/types.ts": "06fc466fe3c3219195801433669dd70f3af3ca496c7a070ea21a72d6b0838360",
+    "src/physics/load.ts": "a26836eee3c9d3b64d5154973d9b2851dd8fbfa9336eb5bc8e1fcf2b095a614d",
+    "src/physics/dynamics.ts": "a8982fd6c96ad50ac97a3637c64c8cd1f29e660bd182a7977b8cc47b85a66ac4",
+    "src/contact/audit.ts": "f57833dc404e94359145e59fde5cb02d33a6032189d418a94cd64403c813c5ce",
+    "src/contact/geometry.ts": "0e3e55c14bb2ab305fcfd897446937adc9ec922e74bd90bc79b933fc2a59d452",
+    "src/contact/grip.ts": "b6280c6943588fe46b7d6194fea5ec3e3ddf861bad149d1551967741a3651096",
+    "scripts/fit-grip.ts": "c535dfb971b182436988309883e379131d4bf5085115d185e8181737feb1f75a"
+  },
+  "verifiedExports": [
+    {
+      "file": "exports/barbell-back-squat-512.gif",
+      "frames": 240,
+      "durationSeconds": 4.8,
+      "loadKg": 60,
+      "loopsForever": true,
+      "sha256": "551b22e071a242252f543965b2a239d6fdd0cbec969daf5046f7b6b43db90718"
+    },
+    {
+      "file": "exports/bent-over-dumbbell-row-512.gif",
+      "frames": 200,
+      "durationSeconds": 4.0,
+      "loadKg": 8,
+      "loopsForever": true,
+      "sha256": "fd641a175e436d8431d3b2a424e804ec6ef7129470998c00795c2d24325aaa23"
+    },
+    {
+      "file": "exports/dumbbell-lateral-raise-512.gif",
+      "frames": 200,
+      "durationSeconds": 4.0,
+      "loadKg": 5,
+      "loopsForever": true,
+      "sha256": "471b09ce4f454532cd1a0125ed15c8f236835b3379cb62ddc39511a13cb67fa4"
+    },
+    {
+      "file": "exports/dumbbell-shoulder-press-512.gif",
+      "frames": 200,
+      "durationSeconds": 4.0,
+      "loadKg": 8,
+      "loopsForever": true,
+      "sha256": "78121811f253820c16081be11e259e252a735045b3736026f4b8f114cb3bf355"
+    },
+    {
+      "file": "exports/goblet-squat-512.gif",
+      "frames": 240,
+      "durationSeconds": 4.8,
+      "loadKg": 16,
+      "loopsForever": true,
+      "sha256": "0c6ce31f1bb5ba880f7106028dc5c125e1a682e5c5c4714f53d58e2f75d4019f"
+    },
+    {
+      "file": "exports/incline-dumbbell-curl-512.gif",
+      "frames": 200,
+      "durationSeconds": 4.0,
+      "loadKg": 8,
+      "loopsForever": true,
+      "sha256": "55878580a75513eadc0696faf1a7076a04256ab77f4948f7f7b01e91a5817e38"
+    },
+    {
+      "file": "exports/incline-dumbbell-curl-transparent-512.gif",
+      "frames": 200,
+      "durationSeconds": 4.0,
+      "loadKg": 8,
+      "loopsForever": true,
+      "sha256": "7ce27d369c04d3313c2285327c8a44ab4a19ab6baa6e1d6d5f458e067184063f"
+    },
+    {
+      "file": "exports/romanian-deadlift-512.gif",
+      "frames": 240,
+      "durationSeconds": 4.8,
+      "loadKg": 40,
+      "loopsForever": true,
+      "sha256": "1b1780119f45371802a2a3ad19fc23d834a680bf6bff9fe85a128973c47f72be"
+    },
+    {
+      "file": "exports/standing-dumbbell-curl-512.gif",
+      "frames": 200,
+      "durationSeconds": 4.0,
+      "loadKg": 8,
+      "loopsForever": true,
+      "sha256": "3e49c4371f3defe776fe805585a63290b130ffe51568577c694d9aa150b21a50"
+    }
+  ],
+  "auditedPoses": 4488,
+  "validHandGrips": 8976,
+  "invalidHandGrips": 0,
+  "fingerGapLimitMeters": 0.003,
+  "palmGapLimitMeters": 0.007,
+  "penetrationLimitMeters": 0.002,
+  "squatToeOutDegrees": 25,
+  "gobletHandSeparationMeters": 0.1,
+  "regressions": {
+    "openFingersRejected": true,
+    "deepPalmIntersectionRejected": true,
+    "preservesLastFrame": true,
+    "recovery": true
+  },
+  "fittedProfiles": {
+    "version": 1,
+    "description": "Cylinder contact poses fitted to the unchanged anatomical hand surface.",
+    "profiles": [
+      {
+        "radius": 0.018,
+        "offset": [
+          0.015649770089766035,
+          -0.08923643519534558,
+          0.08121541312930912
+        ],
+        "fingers": {
+          "finger1-1": [
+            -0.02905162560374945,
+            0.23381275415588673,
+            0.3457040904362679,
+            0.9082820492002751
+          ],
+          "finger1-2": [
+            -0.02905162560374945,
+            0.23381275415588673,
+            0.3457040904362679,
+            0.9082820492002751
+          ],
+          "finger1-3": [
+            0.07544994934371133,
+            0.12514672529498772,
+            0.06158328825454827,
+            0.98734649485362
+          ],
+          "finger2-1": [
+            0.16938626757588104,
+            0.07930692181862656,
+            0.026962811562950485,
+            0.9819835595879327
+          ],
+          "finger2-2": [
+            0.23165878847661772,
+            -0.14350915764675898,
+            -0.12484342635380072,
+            0.9540196257359208
+          ],
+          "finger2-3": [
+            0.2563054407272465,
+            -0.48220605108552705,
+            -0.4608205450237151,
+            0.6995922173910745
+          ],
+          "finger3-1": [
+            0.06772554575031854,
+            -0.010455466565382246,
+            -0.03524317445439543,
+            0.9970265053277665
+          ],
+          "finger3-2": [
+            0.25077861570689036,
+            -0.2861573564498586,
+            -0.37028700798298175,
+            0.8474146476033888
+          ],
+          "finger3-3": [
+            0.2864695251224892,
+            -0.4440318665169659,
+            -0.6185301419988831,
+            0.5815422393364014
+          ],
+          "finger4-1": [
+            -0.0004914769217148016,
+            -0.04855513421854734,
+            -0.07746075537278593,
+            0.9958122256572931
+          ],
+          "finger4-2": [
+            0.17671591129974748,
+            -0.20225299277787284,
+            -0.36360908604746045,
+            0.89199419625333
+          ],
+          "finger4-3": [
+            0.3102279186241679,
+            -0.3010286473909484,
+            -0.6548853667635154,
+            0.6198915617711767
+          ],
+          "finger5-1": [
+            -0.09347875291944294,
+            -0.025758232646273346,
+            0.008718889567950416,
+            0.9952498265100417
+          ],
+          "finger5-2": [
+            0.039433306301230354,
+            -0.0954049815590854,
+            -0.22920898840700243,
+            0.9678874642649852
+          ],
+          "finger5-3": [
+            0.19908575898085715,
+            -0.19518176471396098,
+            -0.531598118474615,
+            0.7997952111187021
+          ]
+        },
+        "validation": {
+          "loss": 7.6908222172503e-05,
+          "maxDepth": 9.04289252735696e-05,
+          "gaps": [
+            0.003877576838753706,
+            -9.04289252735696e-05,
+            0.0010571627680992443,
+            0.0009496807496426132,
+            0.0011352644346108998,
+            0.0011375082461456965
+          ],
+          "tips": [
+            null,
+            0.0110931342921021,
+            0.0069419568715442075,
+            0.0070158132590173415,
+            0.006599529912483075,
+            0.0065634071162127446
+          ]
+        }
+      },
+      {
+        "radius": 0.017,
+        "offset": [
+          0.015649770089766035,
+          -0.08923643519534558,
+          0.08121541312930912
+        ],
+        "fingers": {
+          "finger1-1": [
+            -0.027471423755988728,
+            0.2322537996415051,
+            0.3491685637192982,
+            0.9074055364274041
+          ],
+          "finger1-2": [
+            -0.028185746033263664,
+            0.23290662704557702,
+            0.35099278293379016,
+            0.906512070039442
+          ],
+          "finger1-3": [
+            0.08652285030901079,
+            0.11462057498122505,
+            0.0399330947446166,
+            0.9888282298303863
+          ],
+          "finger2-1": [
+            0.1700918064951139,
+            0.07823563437048417,
+            0.026133636972921762,
+            0.9819699567178438
+          ],
+          "finger2-2": [
+            0.23206674589950455,
+            -0.1445565707049001,
+            -0.12579368204398955,
+            0.9536374430943186
+          ],
+          "finger2-3": [
+            0.25289451699474214,
+            -0.4943728008616105,
+            -0.474316116092312,
+            0.6831281864023375
+          ],
+          "finger3-1": [
+            0.07162740883426408,
+            -0.015556686856172971,
+            -0.04256819268084629,
+            0.9964012508872289
+          ],
+          "finger3-2": [
+            0.25289724863537705,
+            -0.29126597499987167,
+            -0.376541457330492,
+            0.8422729037262564
+          ],
+          "finger3-3": [
+            0.28659378482766634,
+            -0.4497619599347197,
+            -0.626552431503934,
+            0.568339891676047
+          ],
+          "finger4-1": [
+            0.0056444602081311005,
+            -0.054846849246419194,
+            -0.09135506699687289,
+            0.9942908100403505
+          ],
+          "finger4-2": [
+            0.1785051672195606,
+            -0.20436056788483045,
+            -0.3673812294823771,
+            0.8896087318555967
+          ],
+          "finger4-3": [
+            0.3161272898871687,
+            -0.30460433292720057,
+            -0.663088567640407,
+            0.6062947207548177
+          ],
+          "finger5-1": [
+            -0.09397953645299152,
+            -0.02531939174800522,
+            0.010069266117919917,
+            0.9952011781591892
+          ],
+          "finger5-2": [
+            0.040656419675814945,
+            -0.0963392103465815,
+            -0.23168568048063573,
+            0.9671543607662461
+          ],
+          "finger5-3": [
+            0.21426356154808343,
+            -0.20231214761136865,
+            -0.5536606428942815,
+            0.7788586608823819
+          ]
+        },
+        "validation": {
+          "loss": 6.862245221064964e-05,
+          "maxDepth": 8.044423701554504e-05,
+          "gaps": [
+            0.005010416306465176,
+            -8.044423701554504e-05,
+            0.0011568482512744685,
+            0.0008560491725667363,
+            0.001114999414570772,
+            0.0012841763819134676
+          ],
+          "tips": [
+            null,
+            0.010666979175385515,
+            0.006476861267409081,
+            0.006991157198745827,
+            0.0066906019837568165,
+            0.005940303116686939
+          ]
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "exercise": "incline-dumbbell-curl",
+      "poses": 561,
+      "allowedContacts": 1122,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "standing-dumbbell-curl",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "dumbbell-lateral-raise",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "dumbbell-shoulder-press",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "goblet-squat",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "barbell-back-squat",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "romanian-deadlift",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    },
+    {
+      "exercise": "bent-over-dumbbell-row",
+      "poses": 561,
+      "allowedContacts": 0,
+      "validGrips": 1122,
+      "failures": []
+    }
+  ],
+  "techniqueReport": "grip-technique-validation.json",
+  "reviewImages": [
+    "exports/curl-smoothing-studio.png"
+  ]
+}

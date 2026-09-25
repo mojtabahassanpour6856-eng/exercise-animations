@@ -1,0 +1,115 @@
+{
+  "version": "1.0.0",
+  "color": "#ff752d",
+  "characterVersion": "2.1.0",
+  "characterSha256": "abcca3ea712ddadde2a27c1e51a68685d7201d65d4ad49c60c736e7ea1835927",
+  "profileSha256": "1e3f77674ed35ca942423201fc6506b9cbb398d91313d39dede02a165b328c73",
+  "authoringSha256": "b87fc3c186367cf6b1b169dc83e98fcb173e1ab245d00d0dcb8642a11337e3b7",
+  "sha256": "1d3d0196ca1a0221268a5ebbbf015154cbb2efa2f523b04b5f6919f6b3addc2e",
+  "vertices": 53514,
+  "groups": [
+    "biceps",
+    "triceps",
+    "deltoids",
+    "chest",
+    "back",
+    "lats",
+    "abs",
+    "glutes",
+    "quads",
+    "hamstrings",
+    "calves"
+  ],
+  "bytes": 588654,
+  "layout": "vertex-major uint8; 0..255 = no highlight..full highlight",
+  "statistics": {
+    "biceps": {
+      "vertices": 514,
+      "left": 257,
+      "right": 257,
+      "center": 0,
+      "areaM2": 0.04215,
+      "surfacePercent": 2.16
+    },
+    "triceps": {
+      "vertices": 682,
+      "left": 341,
+      "right": 341,
+      "center": 0,
+      "areaM2": 0.05851,
+      "surfacePercent": 3
+    },
+    "deltoids": {
+      "vertices": 602,
+      "left": 301,
+      "right": 301,
+      "center": 0,
+      "areaM2": 0.05756,
+      "surfacePercent": 2.95
+    },
+    "chest": {
+      "vertices": 1180,
+      "left": 590,
+      "right": 590,
+      "center": 0,
+      "areaM2": 0.05022,
+      "surfacePercent": 2.57
+    },
+    "back": {
+      "vertices": 476,
+      "left": 222,
+      "right": 222,
+      "center": 32,
+      "areaM2": 0.05899,
+      "surfacePercent": 3.02
+    },
+    "lats": {
+      "vertices": 726,
+      "left": 363,
+      "right": 363,
+      "center": 0,
+      "areaM2": 0.06717,
+      "surfacePercent": 3.44
+    },
+    "abs": {
+      "vertices": 316,
+      "left": 158,
+      "right": 158,
+      "center": 0,
+      "areaM2": 0.0345,
+      "surfacePercent": 1.77
+    },
+    "glutes": {
+      "vertices": 545,
+      "left": 268,
+      "right": 268,
+      "center": 9,
+      "areaM2": 0.0616,
+      "surfacePercent": 3.16
+    },
+    "quads": {
+      "vertices": 1280,
+      "left": 640,
+      "right": 640,
+      "center": 0,
+      "areaM2": 0.22135,
+      "surfacePercent": 11.35
+    },
+    "hamstrings": {
+      "vertices": 582,
+      "left": 291,
+      "right": 291,
+      "center": 0,
+      "areaM2": 0.09783,
+      "surfacePercent": 5.01
+    },
+    "calves": {
+      "vertices": 542,
+      "left": 271,
+      "right": 271,
+      "center": 0,
+      "areaM2": 0.11596,
+      "surfacePercent": 5.94
+    }
+  }
+}

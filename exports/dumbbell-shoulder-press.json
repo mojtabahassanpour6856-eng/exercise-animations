@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "grip": "pronated",
+  "loadKg": 8,
+  "timing": "controlled",
+  "exerciseId": "dumbbell-shoulder-press",
+  "duration": 4,
+  "range": 1,
+  "view": "three-quarter",
+  "background": "studio",
+  "highlights": true,
+  "primaryMuscles": [
+    "deltoids",
+    "triceps"
+  ]
+}

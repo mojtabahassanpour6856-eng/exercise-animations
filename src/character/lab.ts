@@ -1,0 +1,37 @@
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/manrope';
+import './lab.css';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { AnatomicalHuman } from './human';
+import { characterMetadata } from './asset';
+import { reviewPose, type ReviewPose } from './review-poses';
+import { muscleNames, type Muscle } from '../engine/types';
+
+const $=<T extends HTMLElement=HTMLElement>(s:string)=>document.querySelector<T>(s)!;
+$('#lab').innerHTML=`<header><a class="logo" href="/">form<span>.</span></a><span class="divider"></span><span class="project">CHARACTER DEVELOPMENT</span><nav><a href="/muscles.html" style="margin-right:20px">Muscle lab ↗</a><a href="/">Animation studio ↗</a></nav></header><main><div class="intro"><div><span class="eyebrow">FOUNDATION / 01</span><h1>Start with the human.</h1><p>A dedicated space to refine anatomy, surface quality, and deformation.</p></div><span class="version">BASE FIGURE <b>v${characterMetadata.version.split('.').slice(0,2).join('.')}</b></span></div><div class="layout"><section class="stage"><div class="stage-top"><span class="live-dot"></span><span id="pose-name">NEUTRAL STANCE</span><span class="mode-name">ANATOMICAL SURFACE</span></div><div id="viewport"></div><div class="view-controls"><button data-view="front" class="selected">Front</button><button data-view="quarter">¾ view</button><button data-view="side">Side</button><button data-view="back">Back</button><button id="reset">Reset view ↺</button></div><div class="stage-bottom"><span>FIGURE 02 / SHARED CHARACTER ASSET</span><span>Drag to orbit · Scroll to inspect</span></div><div id="loading">Preparing the anatomical surface…</div></section><aside><section><span class="eyebrow">01 / SURFACE</span><h2>One continuous form.</h2><p>The shoulders, elbows, knees, and hands are part of the same weighted surface.</p><div class="stats"><div><b>${characterMetadata.vertices.toLocaleString()}</b><span>vertices</span></div><div><b>${characterMetadata.bones.length}</b><span>deformation bones</span></div></div><label class="switch-row">Inspect topology<input type="checkbox" id="wireframe"></label></section><section><span class="eyebrow">02 / DEFORMATION</span><h2>Look beyond the still.</h2><div class="pose-buttons">${[['neutral','Neutral stance'],['rest','Bind pose'],['elbow','Elbow flexion'],['overhead','Overhead reach'],['squat','Deep squat']].map(([value,label])=>`<button data-pose="${value}" class="${value==='neutral'?'selected':''}">${label}<span>↗</span></button>`).join('')}</div><label class="switch-row">Close the hand grip<input type="checkbox" id="grip"></label></section><section><span class="eyebrow">03 / MUSCLE SURFACES</span><h2>Color follows anatomy.</h2><label class="select-label" for="muscle">Inspect a target region</label><select id="muscle"><option value="none">Neutral gray</option>${Object.entries(muscleNames).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}<option value="all">All target regions</option></select><p class="small">Orange is painted on the deforming surface. There are no raised highlight patches.</p></section></aside></div><div class="foundation"><div><span class="eyebrow">A SEPARATE FOUNDATION</span><h3>Refine here. Reuse everywhere.</h3><p>The source asset, anatomical proportions, skin weights, and acceptance checks are versioned separately from exercise motion.</p></div><div class="foundation-detail"><span>✓ Single continuous body mesh</span><span>✓ Normalized skin weights</span><span>✓ Repeatable asset build</span><a href="/docs/character-acceptance.md" target="_blank">View the acceptance criteria ↗</a></div></div><footer><span>Form / Character lab</span><span>Surface source: MakeHuman core assets · CC0</span></footer></main>`;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e9eae5');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+$('#viewport').append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Anatomical character review');renderer.domElement.setAttribute('role','img');
+const camera=new THREE.PerspectiveCamera(31,1,.01,30);camera.position.set(0,1.03,4.5);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.99,0);controls.minDistance=1;controls.maxDistance=7;controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight('#ffffff','#909a91',1.8));
+const key=new THREE.DirectionalLight('#fff8ec',3.2);key.position.set(-3,5,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=3;key.shadow.camera.bottom=-1;key.shadow.normalBias=.005;scene.add(key);
+const rim=new THREE.DirectionalLight('#ffffff',2);rim.position.set(3,3,-3);scene.add(rim);
+const fill=new THREE.DirectionalLight('#e4e9ec',.6);fill.position.set(3,2,4);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.12}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const human=new AnatomicalHuman();scene.add(human.group);
+let kind:ReviewPose='neutral';human.update(reviewPose(kind));
+const resize=()=>{const c=$('#viewport');renderer.setSize(c.clientWidth,c.clientHeight);camera.aspect=c.clientWidth/c.clientHeight;camera.updateProjectionMatrix();};
+new ResizeObserver(resize).observe($('#viewport'));resize();
+function view(name:string){const positions:Record<string,number[]>={front:[0,1.02,4.45],quarter:[2.8,1.5,3.6],side:[4.45,1.02,0],back:[0,1.02,-4.45]};camera.position.fromArray(positions[name]);controls.target.set(0,.99,0);controls.update();document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('selected',(b as HTMLElement).dataset.view===name));}
+for(const b of document.querySelectorAll<HTMLButtonElement>('[data-view]')) b.onclick=()=>view(b.dataset.view!);
+for(const b of document.querySelectorAll<HTMLButtonElement>('[data-pose]'))b.onclick=()=>{kind=b.dataset.pose as ReviewPose;human.update(reviewPose(kind));$('#pose-name').textContent=b.childNodes[0].textContent!.toUpperCase();document.querySelectorAll('[data-pose]').forEach(p=>p.classList.toggle('selected',p===b));};
+$('#wireframe').onchange=e=>human.setWireframe((e.target as HTMLInputElement).checked);
+$('#grip').onchange=e=>{human.setGrip((e.target as HTMLInputElement).checked?1:0);human.update(reviewPose(kind));};
+$('#muscle').onchange=e=>{const value=(e.target as HTMLSelectElement).value;human.highlight(value==='all'?Object.keys(muscleNames) as Muscle[]:value==='none'?[]:[value as Muscle],value!=='none');};
+$('#reset').onclick=()=>view('front');
+human.ready.then(()=>{$('#loading').hidden=true;renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});}).catch(e=>{$('#loading').textContent=e.message;});
+window.addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);controls.dispose();human.dispose();renderer.dispose();});

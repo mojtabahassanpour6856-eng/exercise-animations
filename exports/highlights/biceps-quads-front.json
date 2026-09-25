@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "muscles": [
+    "biceps",
+    "quads"
+  ],
+  "pose": "neutral",
+  "view": "front",
+  "background": "transparent",
+  "characterSha256": "abcca3ea712ddadde2a27c1e51a68685d7201d65d4ad49c60c736e7ea1835927",
+  "atlasSha256": "1d3d0196ca1a0221268a5ebbbf015154cbb2efa2f523b04b5f6919f6b3addc2e"
+}

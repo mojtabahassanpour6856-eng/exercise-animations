@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "grip": "neutral",
+  "loadKg": 5,
+  "timing": "controlled",
+  "exerciseId": "dumbbell-lateral-raise",
+  "duration": 4,
+  "range": 1,
+  "view": "three-quarter",
+  "background": "studio",
+  "highlights": true,
+  "primaryMuscles": [
+    "deltoids"
+  ]
+}

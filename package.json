@@ -1,0 +1,33 @@
+{
+  "name": "exercise-animations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run highlights:check && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "export": "node scripts/export.mjs",
+    "character:build": "python3 scripts/build-character.py && npm run highlights:build",
+    "highlights:build": "node --import tsx scripts/build-highlights.ts",
+    "highlights:check": "node --import tsx scripts/build-highlights.ts --check",
+    "highlight": "node scripts/highlight.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "gifenc": "^1.0.3",
+    "lucide": "^0.468.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.180.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.4"
+  }
+}

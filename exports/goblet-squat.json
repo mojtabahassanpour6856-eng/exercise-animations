@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "grip": "stacked",
+  "loadKg": 16,
+  "timing": "controlled",
+  "exerciseId": "goblet-squat",
+  "duration": 4.8,
+  "range": 1,
+  "view": "three-quarter",
+  "background": "studio",
+  "highlights": true,
+  "primaryMuscles": [
+    "quads",
+    "glutes"
+  ]
+}

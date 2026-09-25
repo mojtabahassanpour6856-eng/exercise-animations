@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "grip": "double-overhand",
+  "loadKg": 40,
+  "timing": "controlled",
+  "exerciseId": "romanian-deadlift",
+  "duration": 4.8,
+  "range": 1,
+  "view": "back",
+  "background": "studio",
+  "highlights": true,
+  "primaryMuscles": [
+    "hamstrings",
+    "glutes"
+  ]
+}

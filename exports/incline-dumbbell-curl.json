@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "grip": "supinated",
+  "loadKg": 8,
+  "timing": "controlled",
+  "exerciseId": "incline-dumbbell-curl",
+  "duration": 4,
+  "range": 1,
+  "view": "three-quarter",
+  "background": "studio",
+  "highlights": true,
+  "primaryMuscles": [
+    "biceps"
+  ]
+}

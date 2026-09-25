@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "grip": "neutral",
+  "loadKg": 8,
+  "timing": "controlled",
+  "exerciseId": "bent-over-dumbbell-row",
+  "duration": 4,
+  "range": 1,
+  "view": "back",
+  "background": "studio",
+  "highlights": true,
+  "primaryMuscles": [
+    "lats",
+    "back"
+  ]
+}

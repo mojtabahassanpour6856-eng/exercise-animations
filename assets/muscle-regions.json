@@ -1,0 +1,247 @@
+{
+  "version": "1.0.0",
+  "color": "#ff752d",
+  "edgeMeters": 0.009,
+  "regions": {
+    "biceps": {
+      "kind": "limb",
+      "chain": "Arm",
+      "segment": 0,
+      "side": "front",
+      "span": [
+        0.21,
+        0.85
+      ],
+      "edge": 0.065,
+      "angle": 0.22,
+      "bones": [
+        "UpperArm"
+      ]
+    },
+    "triceps": {
+      "kind": "limb",
+      "chain": "Arm",
+      "segment": 0,
+      "side": "back",
+      "span": [
+        0.18,
+        0.88
+      ],
+      "edge": 0.065,
+      "angle": 0.12,
+      "bones": [
+        "UpperArm"
+      ]
+    },
+    "deltoids": {
+      "kind": "shoulder",
+      "radius": [
+        0.09,
+        0.092,
+        0.102
+      ],
+      "offset": [
+        0.027,
+        0.012,
+        0
+      ],
+      "bones": [
+        "UpperArm",
+        "torso"
+      ]
+    },
+    "chest": {
+      "kind": "surface",
+      "side": "front",
+      "depth": 0.045,
+      "polygon": [
+        [
+          0.006,
+          1.445
+        ],
+        [
+          0.112,
+          1.45
+        ],
+        [
+          0.187,
+          1.414
+        ],
+        [
+          0.175,
+          1.345
+        ],
+        [
+          0.11,
+          1.313
+        ],
+        [
+          0.006,
+          1.326
+        ]
+      ],
+      "bones": [
+        "torso"
+      ]
+    },
+    "back": {
+      "kind": "surface",
+      "side": "back",
+      "depth": 0.0,
+      "polygon": [
+        [
+          -0.015,
+          1.546
+        ],
+        [
+          0.05,
+          1.489
+        ],
+        [
+          0.173,
+          1.452
+        ],
+        [
+          0.154,
+          1.406
+        ],
+        [
+          0.047,
+          1.266
+        ],
+        [
+          -0.015,
+          1.235
+        ]
+      ],
+      "bones": [
+        "torso"
+      ]
+    },
+    "lats": {
+      "kind": "surface",
+      "side": "back",
+      "depth": -0.01,
+      "polygon": [
+        [
+          0.077,
+          1.348
+        ],
+        [
+          0.175,
+          1.39
+        ],
+        [
+          0.192,
+          1.316
+        ],
+        [
+          0.127,
+          1.145
+        ],
+        [
+          0.035,
+          1.087
+        ],
+        [
+          0.034,
+          1.222
+        ]
+      ],
+      "bones": [
+        "torso"
+      ]
+    },
+    "abs": {
+      "kind": "surface",
+      "side": "front",
+      "depth": 0.045,
+      "polygon": [
+        [
+          0.004,
+          1.307
+        ],
+        [
+          0.07,
+          1.29
+        ],
+        [
+          0.076,
+          1.154
+        ],
+        [
+          0.048,
+          1.044
+        ],
+        [
+          0.004,
+          1.041
+        ]
+      ],
+      "bones": [
+        "torso",
+        "pelvis"
+      ]
+    },
+    "glutes": {
+      "kind": "surface",
+      "side": "back",
+      "depth": 0.005,
+      "ellipse": [
+        0.085,
+        0.933,
+        0.106,
+        0.096
+      ],
+      "bones": [
+        "pelvis",
+        "Thigh"
+      ]
+    },
+    "quads": {
+      "kind": "limb",
+      "chain": "Leg",
+      "segment": 0,
+      "side": "front",
+      "span": [
+        0.12,
+        0.89
+      ],
+      "edge": 0.055,
+      "angle": -0.08,
+      "bones": [
+        "Thigh"
+      ]
+    },
+    "hamstrings": {
+      "kind": "limb",
+      "chain": "Leg",
+      "segment": 0,
+      "side": "back",
+      "span": [
+        0.19,
+        0.84
+      ],
+      "edge": 0.055,
+      "angle": 0.15,
+      "bones": [
+        "Thigh"
+      ]
+    },
+    "calves": {
+      "kind": "limb",
+      "chain": "Leg",
+      "segment": 1,
+      "side": "back",
+      "span": [
+        0.16,
+        0.77
+      ],
+      "edge": 0.075,
+      "angle": 0.05,
+      "bones": [
+        "Shin"
+      ]
+    }
+  }
+}

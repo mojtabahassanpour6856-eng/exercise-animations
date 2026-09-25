@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "loadKg": 8,
+  "timing": "controlled",
+  "exerciseId": "incline-dumbbell-curl",
+  "duration": 4,
+  "range": 1,
+  "view": "three-quarter",
+  "background": "transparent",
+  "highlights": true,
+  "primaryMuscles": [
+    "biceps"
+  ]
+}
