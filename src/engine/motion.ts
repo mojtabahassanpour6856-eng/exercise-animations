@@ -4,7 +4,7 @@ import { movementProgress, type MotionSettings } from './timing';
 import { characterAnatomy, handBinding } from '../character/proportions';
 import { centerOfMass, systemMassPoints, resolveLoad } from '../physics/load';
 
-import { alignHand, handRotation, gripPosition, forearmGripRotation, forearmGripTwist } from '../character/grip';
+import { alignHand, handRotation, gripPosition, forearmGripRotation, forearmGripTwist, forearmGripFrame } from '../character/grip';
 
 import { gripTechniques, validateGripTechnique, gripSupination } from './grip-technique';
 
@@ -98,9 +98,11 @@ function supineTricepsPose(progress:number):Pose {
     const end=joint.clone().addScaledVector(forearm,anatomy.forearm);
     const limb:LimbPose={start,joint,end};
     const handSide=side<0?'left':'right';
-    limb.rotation=forearmGripRotation(limb,handSide,0);
-    limb.forearmRotation=limb.rotation.clone();
-    limb.forearmTwist=forearmGripTwist(limb,handSide,0);
+    const grip=forearmGripFrame(limb,handSide,0);
+    limb.rotation=grip.rotation;
+    limb.forearmRotation=grip.rotation.clone();
+    limb.forearmSwing=grip.swing;
+    limb.forearmTwist=grip.twist;
     return limb;
   };
   return {hip,torsoTilt,leftArm:arm(-1),rightArm:arm(1),leftLeg:leg(-1),rightLeg:leg(1)};
