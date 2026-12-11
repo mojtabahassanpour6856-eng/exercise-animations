@@ -32,6 +32,36 @@ test('Both hands align with the shared shaft throughout barbell and goblet motio
   }
 });
 
+test('Supine neutral grip keeps palms inward and dumbbell axes perpendicular and continuous',()=>{
+  const exercise=exercises.find(e=>e.motion==='supine-triceps-extension')!;
+  const previous=new Map<'left'|'right',Vector3>();
+  let firstAxis:Vector3|undefined,midAxis:Vector3|undefined;
+  for(let frame=0;frame<=100;frame++){
+    const pose=samplePose(exercise,frame/100);
+    const axes=new Map<'left'|'right',Vector3>();
+    for(const side of ['left','right'] as const){
+      const arm=side==='left'?pose.leftArm:pose.rightArm;
+      const binding=handBinding[side],rotation=handRotation(arm,side);
+      const forearm=arm.end.clone().sub(arm.joint).normalize();
+      const palmNormal=binding.normal.clone().applyQuaternion(rotation).normalize();
+      const inward=new Vector3(side==='left'?1:-1,0,0);
+      const handleAxis=binding.across.clone().applyQuaternion(rotation).normalize();
+      assert.ok(palmNormal.dot(inward)>.98,side+' palm must remain facing inward');
+      assert.ok(Math.abs(handleAxis.dot(forearm))<.25,side+' dumbbell handle must remain transverse to the forearm');
+      const before=previous.get(side);
+      if(before)assert.ok(before.angleTo(handleAxis)<.08,side+' handle axis must not flip between adjacent frames');
+      previous.set(side,handleAxis.clone());
+      axes.set(side,handleAxis);
+      if(side==='left'){
+        if(frame===0)firstAxis=handleAxis.clone();
+        if(frame===50)midAxis=handleAxis.clone();
+      }
+    }
+    assert.ok(Math.abs(axes.get('left')!.dot(axes.get('right')!))>.99,'left and right dumbbells remain parallel');
+  }
+  assert.ok(firstAxis&&midAxis&&firstAxis.angleTo(midAxis)>1.2,'the handle axis should follow the forearm arc smoothly rather than remain world-locked');
+});
+
 test('Squat knees open outward at depth with planted, outward-facing feet',()=>{
   for(const e of exercises.filter(e=>e.motion.includes('squat'))){
     const first=samplePose(e,0),deep=samplePose(e,.5);
