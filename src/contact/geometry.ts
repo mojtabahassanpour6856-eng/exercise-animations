@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-export type ContactRole='solid'|'handle'|'bar'|'seat-pad'|'back-pad'|'goblet-head';
+export type ContactRole='solid'|'handle'|'bar'|'seat-pad'|'back-pad'|'flat-pad'|'goblet-head';
 export interface EquipmentCollider {
   id:string; role:ContactRole; owner:string; mesh:THREE.Mesh; upperBackSupport:boolean;
   inverse:THREE.Matrix4; bounds:THREE.Box3; scale:number;
