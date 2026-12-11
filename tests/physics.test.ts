@@ -72,6 +72,16 @@ test('Every default exercise has positive support margin and valid reactions thr
     assert.ok(d.groundForce.y>0);assert.ok(d.frictionRatio<.7);
   }
 });
+test('Supine triceps extension uses the bench footprint instead of planted-foot support',()=>{
+  const e=exercises.find(e=>e.motion==='supine-triceps-extension')!;
+  for(let i=0;i<=100;i++){
+    const dynamics=analyzeMotion(e,i/100);
+    assert.equal(dynamics.supportType,'bench');
+    assert.ok(dynamics.supported,`bench support failed at phase ${i/100}: ${dynamics.margin}`);
+    assert.ok(dynamics.margin>=.005);
+  }
+});
+
 test('Load power distinguishes lifting and lowering and rapid loaded curls can fail balance',()=>{
   const e=exercises.find(e=>e.motion==='rdl')!;
   assert.ok(analyzeMotion(e,.25).loads[0].power<0);
