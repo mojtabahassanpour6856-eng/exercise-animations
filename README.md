@@ -22,7 +22,7 @@ Open the local URL printed by Vite. Choose an exercise, adjust its duration and 
 - **Export:** 512, 768, or 1024 pixel square images. GIFs run at 50 fps and repeat indefinitely. PNG exports the current pose.
 - **Recipes:** save or import JSON to reproduce exercise, duration, range, camera preset, background, target muscles, and timing profile. Free-orbit camera adjustments are not saved in a recipe; select a preset before saving when you need exact reproducibility.
 
-The figure uses a continuous anatomical surface derived from MakeHuman core CC0 assets, with project-specific sculpt refinement, skinning, and muscle paint. The eight exercises combine authored motion with a deterministic damped load response. Additional movements can be added through the motion API below. Asset provenance is recorded in [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md).
+The figure uses a continuous anatomical surface derived from MakeHuman core CC0 assets, with project-specific sculpt refinement, skinning, and muscle paint. The nine exercises combine authored motion with a deterministic damped load response. Additional movements can be added through the motion API below. Asset provenance is recorded in [THIRD_PARTY_ASSETS.md](THIRD_PARTY_ASSETS.md).
 
 ## Included movements
 
@@ -36,6 +36,7 @@ The figure uses a continuous anatomical surface derived from MakeHuman core CC0 
 | Barbell back squat | Barbell, squat rack | Quadriceps, glutes |
 | Romanian deadlift | Barbell | Hamstrings, glutes |
 | Bent-over dumbbell row | Dumbbells | Lats, upper back |
+| Supine dumbbell triceps extension | Dumbbells, flat bench | Triceps |
 
 Each export is one complete repetition. The frame at phase 1 is omitted because it duplicates phase 0. Separate effort and return phases use minimum-jerk target curves and a periodic critically damped response. The loop has matching pose and velocity at its seam. An analytic two-bone solver preserves limb lengths and planted feet through the squat and seated movements.
 
