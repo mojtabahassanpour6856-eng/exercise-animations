@@ -13,7 +13,7 @@ const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
 const radians = (angle: number) => angle * Math.PI / 180;
 export type MotionSampler = (exercise: Exercise, phase: number, range: number, settings: MotionSettings) => Pose;
 const customMotions = new Map<string, MotionSampler>();
-const builtInMotions = new Set(['incline-curl', 'curl', 'lateral-raise', 'shoulder-press', 'goblet-squat', 'back-squat', 'rdl', 'row']);
+const builtInMotions = new Set(['incline-curl', 'curl', 'lateral-raise', 'shoulder-press', 'goblet-squat', 'back-squat', 'rdl', 'row', 'supine-triceps-extension']);
 
 /** Register additional authored motion without replacing any shared visual assets. */
 export function registerMotion(id: string, sampler: MotionSampler) {
@@ -65,6 +65,7 @@ export function samplePose(exercise: Exercise, phase: number, range = 1, setting
   const t = movementProgress(exercise.motion, phase, { duration: exercise.duration, ...settings }) * Math.max(0.5, Math.min(1, range));
   const load=resolveLoad(exercise,settings);
   if(exercise.motion==='incline-curl')return poseAtProgress(exercise,t);
+  if(exercise.motion==='supine-triceps-extension')return supineTricepsPose(t);
   // Keep the combined body/load mass above the planted support. The bar path
   // remains fixed; the articulated body, not the weight, supplies the correction.
   const target=exercise.motion==='back-squat' ? .025 : .06;
@@ -78,6 +79,25 @@ export function samplePose(exercise: Exercise, phase: number, range = 1, setting
   }
   const value=(low+high)/2;
   return poseAtProgress(exercise,t,squat?0:value,squat?value:undefined,track);
+}
+
+/** Face-up bench-supported pose. The posterior torso faces the pad; head points toward -Z. */
+function supineTricepsPose(progress:number):Pose {
+  const hip=v(0,.84,0),torsoTilt=radians(-90);
+  const alongTorso=(height:number,forward=0)=>v(0,height*Math.cos(torsoTilt)-forward*Math.sin(torsoTilt),height*Math.sin(torsoTilt)+forward*Math.cos(torsoTilt));
+  const leg=(side:number):LimbPose=>{
+    const start=hip.clone().add(v(side*anatomy.hipWidth,0,0));
+    const ankle=v(side*.18,anatomy.ankleHeight,.32);
+    return solveLimb(start,ankle,anatomy.thigh,anatomy.shin,v(0,1,0));
+  };
+  const arm=(side:number):LimbPose=>{
+    const start=hip.clone().add(alongTorso(anatomy.shoulderHeight,anatomy.shoulderForward)).add(v(side*anatomy.shoulderWidth,0,0));
+    const joint=start.clone().add(v(0,anatomy.upperArm,0));
+    const angle=radians(76*progress);
+    const palm=joint.clone().add(v(0,anatomy.forearm*Math.cos(angle),-anatomy.forearm*Math.sin(angle)));
+    return solveArmGrip(start,palm,v(0,0,1),side,v(1,0,0),v(0,0,1));
+  };
+  return {hip,torsoTilt,leftArm:arm(-1),rightArm:arm(1),leftLeg:leg(-1),rightLeg:leg(1)};
 }
 
 /** Spatial constraints independent of time, gravity, and recipe serialization. */
