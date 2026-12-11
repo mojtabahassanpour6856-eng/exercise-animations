@@ -100,7 +100,7 @@ export class AnatomicalHuman {
         const name=label+names[i];const rotation=new THREE.Quaternion().setFromUnitVectors(this.restDirections.get(name)!,pair[1].clone().sub(pair[0]).normalize());
         set(name,pair[0],rotation);distalRotation=rotation;
       }
-      if(type==='Arm')this.updateForearmTwist!(label as 'left'|'right',limb,distalRotation);
+      if(type==='Arm')this.updateForearmTwist!(label as 'left'|'right',limb,limb.forearmSwing ?? distalRotation);
       // Feet keep their planted orientation; wrists follow the forearm without a frame flip.
       set(label+names[2],limb.end,limb.rotation ?? (type==='Leg' ? new THREE.Quaternion() : distalRotation));
     };
