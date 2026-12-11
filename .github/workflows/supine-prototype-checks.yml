@@ -34,3 +34,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser tests
         run: npm run test:browser
+      - name: Export supine triceps extension preview files
+        run: |
+          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --fps 20 --format gif --background transparent --out artifacts/supine-triceps-extension
+          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --format png --background transparent --out artifacts/supine-triceps-extension
+      - name: Upload visual review files
+        uses: actions/upload-artifact@v4
+        with:
+          name: supine-triceps-extension-visual-review
+          path: artifacts/supine-triceps-extension/
+          if-no-files-found: error
+          retention-days: 14
