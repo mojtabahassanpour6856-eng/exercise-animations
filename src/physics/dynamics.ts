@@ -32,7 +32,7 @@ export function supportPolygon(exercise: Exercise, pose: Pose): SupportPoint[] {
     points.push({x:leg.end.x+offset.x,z:leg.end.z+offset.z});
   }
   if(exercise.equipment.includes('incline-bench'))for(const x of [-.30,.30])for(const z of [-.47,.32])points.push({x,z});
-  if(exercise.equipment.includes('flat-bench'))for(const x of [-.24,.24])for(const z of [-.855,.695])points.push({x,z});
+  if(exercise.equipment.includes('flat-bench'))for(const x of [-.24,.24])for(const z of [-.835,.115])points.push({x,z});
   return convexHull(points);
 }
 export function supportMargin(point: Vector3, polygon: SupportPoint[]): number {
