@@ -77,7 +77,7 @@ test('Supine triceps extension uses the bench footprint instead of planted-foot 
   for(let i=0;i<=100;i++){
     const dynamics=analyzeMotion(e,i/100);
     assert.equal(dynamics.supportType,'bench');
-    assert.ok(Math.max(...dynamics.support.map(point=>point.z))<=.115+1e-9,'feet must not enlarge the bench support polygon');
+    assert.ok(Math.max(...dynamics.support.map(point=>point.z))<=.02+1e-9,'feet must not enlarge the bench support polygon');
     assert.ok(dynamics.supported,`bench support failed at phase ${i/100}: ${dynamics.margin}`);
     assert.ok(dynamics.margin>=.005);
   }
