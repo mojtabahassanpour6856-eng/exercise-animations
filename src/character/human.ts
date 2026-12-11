@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { characterMetadata, loadCharacter, rest } from './asset';
 import { handBinding } from './proportions';
+import { equipmentGripRotation } from './grip';
 import { createForearmTwist } from './forearm-twist';
 import gripProfiles from './generated/grips.json';
 import type { Muscle, Pose, LimbPose } from '../engine/types';
@@ -79,8 +80,7 @@ export class AnatomicalHuman {
     const hand=this.boneMap.get(side+'Hand');if(!hand)return;
     const binding=handBinding[side];
     const position=binding.offset.clone().applyQuaternion(hand.quaternion).add(hand.position);
-    const across=binding.across.clone().applyQuaternion(hand.quaternion);
-    const rotation=new THREE.Quaternion().setFromUnitVectors(xAxis,across);
+    const rotation=equipmentGripRotation(hand.quaternion,side);
     return {position,rotation};
   }
   setWireframe(enabled: boolean) { this.material.wireframe=enabled; }
