@@ -110,7 +110,7 @@ function updateSettings() {
   $('#exercise-category').textContent = `${exercise.category.toUpperCase()} / ${String(exercises.indexOf(exercise) + 1).padStart(2, '0')}`;
   $('#exercise-description').textContent = exercise.description;
   $('#grip-technique').textContent = gripTechniques[exercise.grip].label;
-  $('#equipment-label').textContent = exercise.equipment.includes('incline-bench') ? 'DUMBBELLS + INCLINE BENCH' : exercise.equipment.includes('rack') ? 'BARBELL + SQUAT RACK' : exercise.equipment.includes('barbell') ? 'BARBELL' : 'DUMBBELLS';
+  $('#equipment-label').textContent = exercise.equipment.includes('flat-bench') ? 'DUMBBELLS + FLAT BENCH' : exercise.equipment.includes('incline-bench') ? 'DUMBBELLS + INCLINE BENCH' : exercise.equipment.includes('rack') ? 'BARBELL + SQUAT RACK' : exercise.equipment.includes('barbell') ? 'BARBELL' : 'DUMBBELLS';
   $('#exercise-cues').innerHTML = exercise.cues.map((cue, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${cue}</li>`).join('');
   $('#muscle-chips').innerHTML = recipe.primaryMuscles.map(m => `<span class="muscle-chip ${recipe.highlights ? '' : 'muted'}"><span></span>${muscleNames[m]}</span>`).join('');
   $<HTMLInputElement>('#highlights').checked = recipe.highlights;
