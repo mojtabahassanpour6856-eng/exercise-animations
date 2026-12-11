@@ -4,7 +4,8 @@ Status: implementation plan for the prototype branch. Initial runtime code and r
 
 Target exercise
 - Display name: Supine dumbbell triceps extension (lying dumbbell triceps extension).
-- Motion ID: `supine-dumbbell-triceps-extension`.
+- Exercise ID: `supine-dumbbell-triceps-extension`.
+- Motion ID: `supine-triceps-extension`.
 - Equipment: two dumbbells and a dedicated flat bench.
 - Target muscles: triceps brachii; primary highlight may use the existing triceps region if present in the atlas.
 - This is a controlled elbow-extension movement performed lying supine. It is not a skull-crusher variant with a barbell, nor a seated overhead extension.
