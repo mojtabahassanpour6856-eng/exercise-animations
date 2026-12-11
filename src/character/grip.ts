@@ -37,6 +37,28 @@ export function forearmGripTwist(arm:LimbPose,side:HandSide,supinationDegrees:nu
   const neutral=Math.atan2(axis.dot(current.clone().cross(target)),current.dot(target));
   return neutral-sign*supinationDegrees*Math.PI/180;
 }
+/** Build the forearm frame from both its long axis and palm normal.
+ * Unlike a shortest-arc vector rotation, this remains defined when the arm
+ * passes through the antiparallel direction used by the face-up extension.
+ */
+export function forearmGripFrame(arm:LimbPose,side:HandSide,supinationDegrees=0):{rotation:Quaternion;swing:Quaternion;twist:number} {
+  if(!Number.isFinite(supinationDegrees)||Math.abs(supinationDegrees)>90)throw new RangeError('Forearm rotation must be between -90 and 90 degrees.');
+  const binding=handBinding[side],axis=arm.end.clone().sub(arm.joint).normalize();
+  const sourceDirection=binding.direction.clone().normalize();
+  const sourceNormal=binding.normal.clone().addScaledVector(sourceDirection,-binding.normal.dot(sourceDirection)).normalize();
+  const sign=side==='left'?-1:1;
+  const targetNormal=new Vector3(-sign,0,0);
+  targetNormal.addScaledVector(axis,-targetNormal.dot(axis));
+  if(sourceNormal.lengthSq()<1e-8||targetNormal.lengthSq()<1e-8)throw new Error('The forearm palm frame is degenerate.');
+  sourceNormal.normalize();targetNormal.normalize();
+  const sourceBasis=new Matrix4().makeBasis(sourceDirection,sourceNormal,sourceDirection.clone().cross(sourceNormal).normalize());
+  const targetBasis=new Matrix4().makeBasis(axis,targetNormal,axis.clone().cross(targetNormal).normalize());
+  const swing=new Quaternion().setFromRotationMatrix(targetBasis.multiply(sourceBasis.transpose()));
+  const twist=-sign*supinationDegrees*Math.PI/180;
+  const rotation=new Quaternion().setFromAxisAngle(axis,twist).multiply(swing);
+  return {rotation,swing,twist};
+}
+
 export function forearmGripRotation(arm:LimbPose,side:HandSide,supinationDegrees:number):Quaternion {
   const axis=arm.end.clone().sub(arm.joint).normalize();
   const swing=new Quaternion().setFromUnitVectors(handBinding[side].direction,axis);
