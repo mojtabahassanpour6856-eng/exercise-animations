@@ -40,7 +40,7 @@ export interface AnimationRecipe {
   grip?: GripTechnique;
 }
 
-export interface LimbPose { start: Vector3; joint: Vector3; end: Vector3; rotation?: Quaternion; forearmRotation?: Quaternion; forearmTwist?: number }
+export interface LimbPose { start: Vector3; joint: Vector3; end: Vector3; rotation?: Quaternion; forearmRotation?: Quaternion; forearmSwing?: Quaternion; forearmTwist?: number }
 export interface Pose {
   hip: Vector3;
   torsoTilt: number;
