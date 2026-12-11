@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { equipmentColliders, signedDistance, triangleContact } from '../src/contact/geometry';
 import { auditBodyEquipment, intentionalContact } from '../src/contact/audit';
+import { createFlatBench } from '../src/engine/models';
 
 function collider(geometry:THREE.BufferGeometry,role='solid',owner='fixture') {
   const root=new THREE.Group();root.name=owner;
@@ -75,6 +76,17 @@ test('Support contacts are restricted to the intended body side and shallow pene
   assert.equal(intentionalContact(seat,'leftThigh',new THREE.Vector3(0,.9,-.02),.02),true);
   assert.equal(intentionalContact(seat,'leftThigh',new THREE.Vector3(0,.9,.1),.02),false);
   assert.equal(intentionalContact(seat,'leftThigh',new THREE.Vector3(0,.9,-.02),.04),false);
+});
+
+test('Flat bench exposes a bounded posterior support surface only',()=>{
+  const bench=createFlatBench();
+  const pad=equipmentColliders([bench]).find(c=>c.role==='flat-pad');
+  assert.ok(pad,'flat bench pad has a collision surface');
+  assert.equal(intentionalContact(pad!,'torso',new THREE.Vector3(0,1.2,-.08),.02),true);
+  assert.equal(intentionalContact(pad!,'pelvis',new THREE.Vector3(0,.95,-.03),.02),true);
+  assert.equal(intentionalContact(pad!,'leftThigh',new THREE.Vector3(0,.9,-.03),.02),false);
+  assert.equal(intentionalContact(pad!,'torso',new THREE.Vector3(0,1.2,.08),.02),false);
+  assert.equal(intentionalContact(pad!,'torso',new THREE.Vector3(0,1.2,-.08),.04),false);
 });
 
 test('Hidden objects are excluded and unsupported visible geometry fails explicitly',()=>{
