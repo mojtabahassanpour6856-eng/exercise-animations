@@ -3,6 +3,7 @@ export type TimingProfile = 'controlled' | 'original';
 export interface MotionSettings { duration?: number; profile?: TimingProfile; loadKg?: number; bodyMassKg?: number }
 export interface Tempo { start: number; outward: number; hold: number; returning: number; finish: number; outwardLabel: string; returnLabel: string; naturalFrequency: number }
 export function tempoFor(motion:string):Tempo {
+  if(motion==='supine-triceps-extension') return {start:.045,outward:.34,hold:.07,returning:.46,finish:.085,outwardLabel:'Lower',returnLabel:'Extend',naturalFrequency:21};
   if(motion==='back-squat'||motion==='goblet-squat') return {start:.055,outward:.40,hold:.065,returning:.39,finish:.09,outwardLabel:'Lower',returnLabel:'Drive up',naturalFrequency:19};
   if(motion==='rdl') return {start:.06,outward:.43,hold:.045,returning:.37,finish:.095,outwardLabel:'Hinge',returnLabel:'Stand',naturalFrequency:19};
   return {start:.045,outward:.29,hold:.085,returning:.50,finish:.08,outwardLabel:motion==='row'?'Pull':motion==='shoulder-press'?'Press':'Lift',returnLabel:'Lower',naturalFrequency:22};
