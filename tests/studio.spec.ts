@@ -27,6 +27,25 @@ test('Library, playback, settings, camera, and recipes work together', async ({ 
   expect(errors).toEqual([]);
 });
 
+test('Supine dumbbell triceps extension renders on its flat bench through the full loop', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Arms', exact: true }).click();
+  await expect(page.locator('[data-exercise]')).toHaveCount(3);
+  await page.locator('[data-exercise="supine-dumbbell-triceps-extension"]').click();
+  await expect(page.getByRole('heading', { name: 'Supine dumbbell triceps extension' })).toBeVisible();
+  await expect(page.locator('#equipment-label')).toHaveText('DUMBBELLS + FLAT BENCH');
+  for (const view of ['three-quarter', 'front', 'side', 'back']) {
+    await page.locator('[data-view="' + view + '"]').click();
+    for (const phase of ['0', '250', '500', '750']) {
+      await page.locator('#timeline').fill(phase);
+      await page.waitForTimeout(120);
+      await expect(page.locator('#toast')).not.toContainText('Animation paused');
+    }
+  }
+  expect(errors).toEqual([]);
+});
+
 test('Real GIF and transparent PNG exports contain rendered frames', async ({ page }) => {
   await page.goto('/render.html');
   const result = await page.evaluate(async () => {
