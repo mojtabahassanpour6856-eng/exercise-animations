@@ -26,8 +26,8 @@ export function convexHull(points: SupportPoint[]): SupportPoint[] {
 }
 export function supportPolygon(exercise: Exercise, pose: Pose): SupportPoint[] {
   const points:SupportPoint[]=[];
-  // Conservative sole footprint within this figure's measured foot bounds.
-  for(const leg of [pose.leftLeg,pose.rightLeg])for(const dx of [-.042,.042])for(const dz of [-.052,.18]){
+  // Supine poses are supported by the bench only; their feet must not enlarge the stance.
+  if(!exercise.equipment.includes('flat-bench'))for(const leg of [pose.leftLeg,pose.rightLeg])for(const dx of [-.042,.042])for(const dz of [-.052,.18]){
     const offset=new Vector3(dx,0,dz);if(leg.rotation)offset.applyQuaternion(leg.rotation);
     points.push({x:leg.end.x+offset.x,z:leg.end.z+offset.z});
   }
