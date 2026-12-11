@@ -15,7 +15,6 @@ export function intentionalContact(c:EquipmentCollider,bone:string,rest:THREE.Ve
   if(c.role==='bar' && c.upperBackSupport && /torso|UpperArm/.test(bone) && rest.y>1.40 && rest.z<.025 && depth<=.008)return true;
   if(c.role==='back-pad' && (bone==='torso'||bone==='pelvis') && rest.z<0 && depth<=.020)return true;
   if(c.role==='flat-pad' && (bone==='torso'||bone==='pelvis'||bone==='head') && rest.z<0 && depth<=.025)return true;
-  if(c.role==='flat-pad' && /Thigh/.test(bone) && rest.y>.78 && depth<=.025)return true;
   if(c.role==='seat-pad' && /pelvis|Thigh/.test(bone) && rest.y<1.06 && rest.z<.04 && depth<=.025)return true;
   return false;
 }
