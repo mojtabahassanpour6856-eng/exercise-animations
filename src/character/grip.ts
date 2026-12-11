@@ -64,3 +64,16 @@ export function forearmGripRotation(arm:LimbPose,side:HandSide,supinationDegrees
   const swing=new Quaternion().setFromUnitVectors(handBinding[side].direction,axis);
   return new Quaternion().setFromAxisAngle(axis,forearmGripTwist(arm,side,supinationDegrees)).multiply(swing);
 }
+
+/** Orient the dumbbell in the complete palm frame, not only along the handle axis.
+ * The previous shortest-arc alignment left roll around the handle underdetermined,
+ * so the plates could appear twisted relative to the gripping fingers.
+ */
+export function equipmentGripRotation(handQuaternion:Quaternion,side:HandSide):Quaternion {
+  const binding=handBinding[side];
+  const across=binding.across.clone().applyQuaternion(handQuaternion).normalize();
+  const forward=binding.forward.clone().applyQuaternion(handQuaternion);
+  forward.addScaledVector(across,-forward.dot(across)).normalize();
+  const normal=across.clone().cross(forward).normalize();
+  return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(across,forward,normal));
+}
