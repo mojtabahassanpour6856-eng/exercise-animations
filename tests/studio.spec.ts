@@ -58,14 +58,22 @@ test('Real GIF and transparent PNG exports contain rendered frames', async ({ pa
     const data = ctx.getImageData(0, 0, 256, 256).data; let orange = 0, opaque = 0;
     for (let i = 0; i < data.length; i += 4) { if (data[i + 3] > 0) opaque++; if (data[i] > 180 && data[i + 1] > 45 && data[i + 1] < 180 && data[i + 2] < 110) orange++; }
     const gif = await exportGif(exercise, recipe, { size: 256, fps: 20 });
+    const supine = exercises.find((item:any) => item.id === 'supine-dumbbell-triceps-extension');
+    if (!supine) throw new Error('Supine triceps extension is missing from the exercise catalog.');
+    const supineRecipe = { ...defaultRecipe(supine), duration: 2, background: 'transparent' };
+    const supinePng = await exportPng(supine, supineRecipe, 256, .5);
+    const supineGif = await exportGif(supine, supineRecipe, { size: 256, fps: 20 });
+    const supineBytes = new Uint8Array(await supineGif.arrayBuffer());
+    const supineHeader = new TextDecoder('latin1').decode(supineBytes.slice(0, 6));
     const bytes = new Uint8Array(await gif.arrayBuffer());
     const encoded = new TextDecoder('latin1').decode(bytes);
-    return { pngSize: png.size, orange, opaque, cornerAlpha: data[3], gifSize: gif.size, header: encoded.slice(0, 6), loop: encoded.includes('NETSCAPE2.0'), width: bytes[6] | bytes[7] << 8, height: bytes[8] | bytes[9] << 8 };
+    return { pngSize: png.size, orange, opaque, cornerAlpha: data[3], gifSize: gif.size, header: encoded.slice(0, 6), loop: encoded.includes('NETSCAPE2.0'), width: bytes[6] | bytes[7] << 8, height: bytes[8] | bytes[9] << 8, supinePngSize: supinePng.size, supineGifSize: supineGif.size, supineHeader };
   });
   expect(result.header).toBe('GIF89a'); expect(result.loop).toBe(true);
   expect(result.width).toBe(256); expect(result.height).toBe(256); expect(result.gifSize).toBeGreaterThan(10000);
   expect(result.pngSize).toBeGreaterThan(2000); expect(result.cornerAlpha).toBe(0);
   expect(result.opaque).toBeGreaterThan(3000); expect(result.orange).toBeGreaterThan(30);
+  expect(result.supinePngSize).toBeGreaterThan(2000); expect(result.supineGifSize).toBeGreaterThan(10000); expect(result.supineHeader).toBe('GIF89a');
 });
 
 test('Export can be canceled and the preview remains usable', async ({ page }) => {
