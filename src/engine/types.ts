@@ -3,7 +3,7 @@ import type { Vector3, Quaternion } from 'three';
 import type { Muscle } from '../highlighting/groups';
 export { muscleNames } from '../highlighting/groups';
 export type { Muscle } from '../highlighting/groups';
-export type Equipment = 'dumbbells' | 'barbell' | 'rack' | 'incline-bench';
+export type Equipment = 'dumbbells' | 'barbell' | 'rack' | 'incline-bench' | 'flat-bench';
 export type View = 'three-quarter' | 'front' | 'side' | 'back';
 export type Background = 'studio' | 'white' | 'transparent';
 /** Exercise technique, independent of how tightly the fingers close. */
