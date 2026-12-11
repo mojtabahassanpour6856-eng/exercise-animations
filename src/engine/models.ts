@@ -51,14 +51,14 @@ export function createBench(): THREE.Group {
 }
 export function createFlatBench(): THREE.Group {
   const group = new THREE.Group();group.name='flat-bench';
-  const top=box(group,[.48,.10,.95],[0,.69,-.36],pad,.035);
+  const top=box(group,[.48,.10,.88],[0,.69,-.42],pad,.035);
   top.name='flat-pad';top.userData.contactRole='flat-pad';
-  for(const z of [-.55,.02]) {
+  for(const z of [-.57,-.02]) {
     box(group,[.07,.55,.075],[0,.34,z],metal,.012);
     box(group,[.72,.065,.16],[0,.055,z],metal,.012);
   }
-  box(group,[.58,.07,.07],[0,.16,-.55],metal,.012);
-  box(group,[.58,.07,.07],[0,.16,.02],metal,.012);
+  box(group,[.58,.07,.07],[0,.16,-.57],metal,.012);
+  box(group,[.58,.07,.07],[0,.16,-.02],metal,.012);
   return group;
 }
 export function createRack(): THREE.Group {
