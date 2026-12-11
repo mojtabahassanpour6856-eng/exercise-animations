@@ -57,6 +57,13 @@ export const exercises: Exercise[] = [
     cues: ['Hinge forward and keep the torso steady.', 'Keep palms facing each other as the elbows pull back.', 'Lower until the arms are extended.'],
     motion: 'row', grip: 'neutral', duration: 4,
   },
+  {
+    id: 'supine-dumbbell-triceps-extension', name: 'Supine dumbbell triceps extension', category: 'Arms',
+    equipment: ['dumbbells', 'flat-bench'], primary: ['triceps'], secondary: ['deltoids'],
+    description: 'A lying dumbbell triceps extension with the upper arms held steady while the elbows bend and extend.',
+    cues: ['Lie face-up with your head and back supported by the flat bench.', 'Keep the upper arms steady and lower the dumbbells under control toward the forehead.', 'Extend the elbows to return the dumbbells above the shoulders.'],
+    motion: 'supine-triceps-extension', grip: 'neutral', duration: 4,
+  },
 ];
 
 export function getExercise(id: string): Exercise {
