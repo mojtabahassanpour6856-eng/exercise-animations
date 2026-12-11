@@ -99,7 +99,7 @@ Adjust **Weight** in the studio and enable **Show path & balance** to inspect th
 The command-line renderer starts its own temporary local server and headless Chrome, writes the output and its recipe, then closes both. Install Google Chrome, or set `PLAYWRIGHT_CHANNEL=chromium` after running `npx playwright install chromium`.
 
 ```sh
-# All eight looping animations
+# All nine looping animations
 npm run export -- --all --size 512
 
 # One exercise with a transparent background
