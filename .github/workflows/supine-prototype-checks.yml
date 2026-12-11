@@ -36,8 +36,10 @@ jobs:
         run: npm run test:browser
       - name: Export supine triceps extension preview files
         run: |
-          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --fps 20 --format gif --background transparent --out artifacts/supine-triceps-extension
-          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --format png --background transparent --out artifacts/supine-triceps-extension
+          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --fps 20 --format gif --background transparent --out artifacts/supine-triceps-extension/three-quarter
+          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --format png --background transparent --out artifacts/supine-triceps-extension/three-quarter
+          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --format png --view front --background transparent --out artifacts/supine-triceps-extension/front
+          npm run export -- --exercise supine-dumbbell-triceps-extension --size 512 --format png --view side --background transparent --out artifacts/supine-triceps-extension/side
       - name: Upload visual review files
         uses: actions/upload-artifact@v4
         with:
