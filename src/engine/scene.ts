@@ -88,7 +88,17 @@ export class ExerciseScene {
   setView(view: View) {
     const seated = this.exercise.motion === 'incline-curl',supine=this.exercise.motion==='supine-triceps-extension';
     const target = new THREE.Vector3(0, supine ? .88 : seated ? .76 : 1.02, supine ? -.05 : 0);
-    const views = { 'three-quarter': [3.0, 1.35, 4.2], front: [0, .8, 5.1], side: [5.1, .65, 0], back: [-2.9, 1.25, -4.25] };
+    // A face-up exercise needs a genuinely elevated camera: the shared
+    // standing presets sit too close to the horizon and make the hands/handles
+    // appear foreshortened from below. Keep this override exercise-scoped.
+    const supineViews = {
+      'three-quarter': [2.8, 3.1, 4.3],
+      front: [0, 3.0, 5.1],
+      side: [5.1, 2.8, 0],
+      back: [-2.8, 3.1, -4.3],
+    };
+    const standardViews = { 'three-quarter': [3.0, 1.35, 4.2], front: [0, .8, 5.1], side: [5.1, .65, 0], back: [-2.9, 1.25, -4.25] };
+    const views = supine ? supineViews : standardViews;
     const offset = new THREE.Vector3(...views[view]).multiplyScalar(seated ? .78 : supine ? .95 : .9);
     if (this.exercise.motion === 'shoulder-press' || this.exercise.motion === 'back-squat') offset.multiplyScalar(1.15);
     this.camera.position.copy(target).add(offset); this.controls.target.copy(target); this.controls.update();
