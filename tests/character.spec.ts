@@ -24,7 +24,7 @@ test('Deformed surface stays finite and grounded and arm rotations do not flip',
     // @ts-expect-error Browser-only Vite import.
     const {exercises}=await import('/src/data/exercises.ts');
     const human=new AnatomicalHuman();await human.ready;
-    let minY=Infinity,maxRadius=0,maxAngleStep=0;
+    let minY=Infinity,maxRadius=0,maxAngleStep=0,maxAngleStepInfo:any=null;
     for(const kind of ['rest','neutral','elbow','overhead','squat']){
       human.update(reviewPose(kind));const attr=human.mesh.geometry.getAttribute('position');
       for(let i=0;i<attr.count;i++){
@@ -37,14 +37,14 @@ test('Deformed surface stays finite and grounded and arm rotations do not flip',
       for(let i=0;i<=240;i++){
         human.update(samplePose(exercise,i/240));
         const rotations=human.skeleton.bones.map((b:any)=>b.quaternion.clone());
-        if(previous.length)for(let b=0;b<rotations.length;b++)maxAngleStep=Math.max(maxAngleStep,previous[b].angleTo(rotations[b]));
+        if(previous.length)for(let b=0;b<rotations.length;b++){const step=previous[b].angleTo(rotations[b]);if(step>maxAngleStep){maxAngleStep=step;maxAngleStepInfo={exercise:exercise.id,bone:human.skeleton.bones[b].name,frame:i,phase:i/240,step};}}
         previous=rotations;
       }
     }
-    human.dispose();return {minY,maxRadius,maxAngleStep};
+    human.dispose();return {minY,maxRadius,maxAngleStep,maxAngleStepInfo};
   });
   expect(result.minY).toBeGreaterThan(-.003);expect(result.maxRadius).toBeLessThan(.9);
-  expect(result.maxAngleStep).toBeLessThan(.14);
+  expect(result.maxAngleStep,JSON.stringify(result.maxAngleStepInfo)).toBeLessThan(.14);
 });
 
 test('Timing profile changes the trajectory and survives a recipe import',async({page})=>{
