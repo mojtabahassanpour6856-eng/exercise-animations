@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createBarbell, createBench, createDumbbell, createRack } from './models';
+import { createBarbell, createBench, createFlatBench, createDumbbell, createRack } from './models';
 import { AnatomicalHuman } from '../character/human';
 import { samplePose } from './motion';
 import type { AnimationRecipe, Exercise, View } from './types';
@@ -23,6 +23,7 @@ export class ExerciseScene {
   private dumbbells = [createDumbbell(), createDumbbell()];
   private barbell = createBarbell();
   private bench = createBench();
+  private flatBench = createFlatBench();
   private rack = createRack();
   private floor: THREE.Mesh;
   private observer: ResizeObserver;
@@ -59,7 +60,7 @@ export class ExerciseScene {
     const fill = new THREE.DirectionalLight('#dce9ef', .65); fill.position.set(3, 1, 3); this.scene.add(fill);
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: .12 }));
     this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true; this.floor.position.y = .002;
-    this.scene.add(this.floor, this.human.group, this.physicsOverlay.group, ...this.dumbbells, this.barbell, this.bench, this.rack);
+    this.scene.add(this.floor, this.human.group, this.physicsOverlay.group, ...this.dumbbells, this.barbell, this.bench, this.flatBench, this.rack);
     this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(container);
     this.configure(exercise, recipe); this.setView(recipe.view); this.resize();
   }
@@ -74,6 +75,7 @@ export class ExerciseScene {
     this.human.setGrip(1);
     this.human.setGripRadius(exercise.equipment.includes('barbell') ? .017 : .018);
     this.bench.visible = exercise.equipment.includes('incline-bench');
+    this.flatBench.visible = exercise.equipment.includes('flat-bench');
     this.rack.visible = exercise.equipment.includes('rack');
     this.barbell.visible = exercise.equipment.includes('barbell');
     this.dumbbells.forEach((d, i) => { d.visible = exercise.equipment.includes('dumbbells') && !(exercise.motion === 'goblet-squat' && i === 1); });
@@ -144,7 +146,7 @@ export class ExerciseScene {
     if(!this.human.mesh)throw new Error('Await scene.ready before checking grips.');
     return auditGrips(this.human.mesh,this.equipmentObjects);
   }
-  get equipmentObjects(): THREE.Object3D[] { return [...this.dumbbells,this.barbell,this.bench,this.rack]; }
+  get equipmentObjects(): THREE.Object3D[] { return [...this.dumbbells,this.barbell,this.bench,this.flatBench,this.rack]; }
   /** Separate offscreen scene for export: never resize or pause the live preview. */
   copyCameraFrom(other: ExerciseScene) {
     this.camera.position.copy(other.camera.position); this.camera.quaternion.copy(other.camera.quaternion);
