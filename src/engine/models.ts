@@ -49,6 +49,18 @@ export function createBench(): THREE.Group {
   const support = box(group, [.06, .49, .06], [0, .275, -.32]); support.rotation.x = -.43;
   return group;
 }
+export function createFlatBench(): THREE.Group {
+  const group = new THREE.Group();group.name='flat-bench';
+  const top=box(group,[.48,.10,1.55],[0,.69,-.08],pad,.035);
+  top.name='flat-pad';top.userData.contactRole='flat-pad';
+  for(const z of [-.49,.43]) {
+    box(group,[.07,.55,.075],[0,.34,z],metal,.012);
+    box(group,[.72,.065,.16],[0,.055,z],metal,.012);
+  }
+  box(group,[.58,.07,.07],[0,.16,-.49],metal,.012);
+  box(group,[.58,.07,.07],[0,.16,.43],metal,.012);
+  return group;
+}
 export function createRack(): THREE.Group {
   const group = new THREE.Group();group.name='rack';
   for (const side of [-1, 1]) {
