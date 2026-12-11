@@ -55,7 +55,7 @@ The torso rotation must be validated against the actual character rig convention
 
 Create a separate flat-bench model or exercise-scoped equipment configuration:
 - Horizontal back pad with visible thickness and support structure.
-- Current prototype pad: 0.48 m wide, 0.95 m long, centered at z = -0.36 m, with its top at y = 0.74 m. Re-check against rendered body contact before release.
+- Current prototype pad: 0.48 m wide, 0.88 m long, centered at z = -0.42 m, with its top at y = 0.74 m. Re-check against rendered body contact before release.
 - The bench must be visible from front, side, back, and three-quarter camera presets.
 - Do not change the existing incline bench dimensions, angle, or other exercise recipes.
 - Bench geometry must be included in equipment collision auditing.
@@ -64,7 +64,7 @@ Create a separate flat-bench model or exercise-scoped equipment configuration:
 
 Introduce a narrow, explicit support-contact policy for this movement:
 - Permit only intended shallow contact between the flat pad and posterior torso, pelvis, and head surfaces.
-- Permit proximal thigh contact only in the bounded region near the pelvis; distal thigh and all other body/equipment intersections remain forbidden.
+- Keep all thigh-to-pad contact forbidden; shorten the pad at the pelvis boundary so the legs clear the bench.
 - Keep the allowed contact region bounded to the pad surface and expected body areas.
 - Do not whitelist the entire torso, all bench geometry, or arbitrary intersections.
 - Preserve strict dumbbell grip validation and all unrelated collision checks.
