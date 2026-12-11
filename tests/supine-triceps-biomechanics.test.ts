@@ -5,7 +5,7 @@ import { getExercise } from '../src/data/exercises';
 import { samplePose } from '../src/engine/motion';
 import { movementProgress } from '../src/engine/timing';
 import { handBinding } from '../src/character/proportions';
-import { handRotation } from '../src/character/grip';
+import { handRotation, equipmentGripRotation } from '../src/character/grip';
 
 const exercise=getExercise('supine-dumbbell-triceps-extension');
 const inward=(side:'left'|'right')=>new Vector3(side==='left'?1:-1,0,0);
@@ -58,4 +58,19 @@ test('Elbow flexion progresses smoothly while the shoulder and upper arm remain 
     maximum=Math.max(maximum,flexion);
   }
   assert.ok(maximum>1.4,`Elbow never reached the intended deep-flexion range: ${maximum}`);
+});
+
+test('Dumbbell handle and head orientation follow the complete palm frame on both sides',()=>{
+  for(const side of ['left','right'] as const){
+    for(let i=0;i<=120;i++){
+      const pose=samplePose(exercise,i/120),arm=side==='left'?pose.leftArm:pose.rightArm;
+      const hand=handRotation(arm,side),equipment=equipmentGripRotation(hand,side);
+      const handleAxis=new Vector3(1,0,0).applyQuaternion(equipment).normalize();
+      const palmAcross=handBinding[side].across.clone().applyQuaternion(hand).normalize();
+      const equipmentUp=new Vector3(0,1,0).applyQuaternion(equipment).normalize();
+      const palmForward=handBinding[side].forward.clone().applyQuaternion(hand).normalize();
+      assert.ok(handleAxis.dot(palmAcross)>0.999999, `${side} handle axis left the palm plane at sample ${i}`);
+      assert.ok(equipmentUp.dot(palmForward)>0.999999, `${side} dumbbell roll diverged from the hand at sample ${i}`);
+    }
+  }
 });
