@@ -84,7 +84,8 @@ test('Flat bench exposes a bounded posterior support surface only',()=>{
   assert.ok(pad,'flat bench pad has a collision surface');
   assert.equal(intentionalContact(pad!,'torso',new THREE.Vector3(0,1.2,-.08),.02),true);
   assert.equal(intentionalContact(pad!,'pelvis',new THREE.Vector3(0,.95,-.03),.02),true);
-  assert.equal(intentionalContact(pad!,'leftThigh',new THREE.Vector3(0,.9,-.03),.02),false);
+  assert.equal(intentionalContact(pad!,'leftThigh',new THREE.Vector3(0,.9,.03),.02),true);
+  assert.equal(intentionalContact(pad!,'leftThigh',new THREE.Vector3(0,.7,.03),.02),false);
   assert.equal(intentionalContact(pad!,'torso',new THREE.Vector3(0,1.2,.08),.02),false);
   assert.equal(intentionalContact(pad!,'torso',new THREE.Vector3(0,1.2,-.08),.04),false);
 });
