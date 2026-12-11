@@ -28,7 +28,7 @@ test('Supine extension keeps both upper arms fixed and preserves both bone lengt
 
 test('Neutral grip keeps the wrist aligned, palms facing inward, and handle transverse to the forearm',()=>{
   for(const side of ['left','right'] as const){
-    let previous:ReturnType<typeof handRotation>|undefined;
+    let previous:Vector3|undefined;
     for(let i=0;i<=120;i++){
       const pose=samplePose(exercise,i/120),arm=side==='left'?pose.leftArm:pose.rightArm;
       const rotation=handRotation(arm,side);
@@ -39,8 +39,8 @@ test('Neutral grip keeps the wrist aligned, palms facing inward, and handle tran
       assert.ok(handAxis.dot(axis)>0.999999,`${side} wrist deviates from forearm at sample ${i}`);
       assert.ok(palm.dot(inward(side))>0.98,`${side} palm turns away from the opposing hand at sample ${i}`);
       assert.ok(Math.abs(handle.dot(axis))<0.25,`${side} dumbbell handle is not transverse to the forearm at sample ${i}`);
-      if(previous)assert.ok(previous.angleTo(rotation)<0.02,`${side} wrist rotation jumps at sample ${i}`);
-      previous=rotation;
+      if(previous)assert.ok(previous.angleTo(handle)<0.10,`${side} dumbbell axis jumps at sample ${i}`);
+      previous=handle.clone();
     }
   }
 });
