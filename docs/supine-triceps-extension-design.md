@@ -1,6 +1,6 @@
 # Supine Dumbbell Triceps Extension — implementation design
 
-Status: design and acceptance criteria only. No runtime code has been changed by this document.
+Status: implementation plan for the prototype branch. Initial runtime code and regression tests are now present; CI verification is tracked separately.
 
 Target exercise
 - Display name: Supine dumbbell triceps extension (lying dumbbell triceps extension).
@@ -33,9 +33,9 @@ Use the engine's established world axes after confirming them in code. The initi
 - X: left/right.
 - Y: vertical.
 - Z: head-to-foot direction.
-- Head points toward +Z; feet toward -Z.
+- Head points toward -Z; feet toward +Z. This orientation matches the implemented face-up torso rotation.
 
-The body lies face-up on a horizontal pad. The back of the torso, posterior shoulder area, pelvis, and head may be in shallow support contact with the pad where anatomically appropriate. Legs extend naturally beyond or near the foot end of the bench; they must not be forced into the existing planted-floor support model.
+The body lies face-up on a horizontal pad. The torso, pelvis, head, and only the proximal thigh region may contact the pad. Legs angle toward the foot end and the support calculation must not count their feet as planted.
 
 The torso rotation must be validated against the actual character rig convention. Do not hard-code a nominal quarter-turn until a neutral-pose test confirms the sign and axis.
 
@@ -53,8 +53,8 @@ The torso rotation must be validated against the actual character rig convention
 ## Dedicated flat bench
 
 Create a separate flat-bench model or exercise-scoped equipment configuration:
-- Horizontal, sufficiently long back pad with visible thickness and support structure.
-- Dimensions and placement must be derived from the current character proportions, not guessed from screen pixels.
+- Horizontal back pad with visible thickness and support structure.
+- Current prototype pad: 0.48 m wide, 0.95 m long, centered at z = -0.36 m, with its top at y = 0.74 m. Re-check against rendered body contact before release.
 - The bench must be visible from front, side, back, and three-quarter camera presets.
 - Do not change the existing incline bench dimensions, angle, or other exercise recipes.
 - Bench geometry must be included in equipment collision auditing.
@@ -62,7 +62,8 @@ Create a separate flat-bench model or exercise-scoped equipment configuration:
 ## Contact and support policy
 
 Introduce a narrow, explicit support-contact policy for this movement:
-- Permit only intended shallow contact between the bench pad and posterior support surfaces (back/upper back, posterior shoulder region, pelvis, and head only if the pose geometry requires it).
+- Permit only intended shallow contact between the flat pad and posterior torso, pelvis, and head surfaces.
+- Permit proximal thigh contact only in the bounded region near the pelvis; distal thigh and all other body/equipment intersections remain forbidden.
 - Keep the allowed contact region bounded to the pad surface and expected body areas.
 - Do not whitelist the entire torso, all bench geometry, or arbitrary intersections.
 - Preserve strict dumbbell grip validation and all unrelated collision checks.
