@@ -93,11 +93,14 @@ function supineTricepsPose(progress:number):Pose {
   const arm=(side:number):LimbPose=>{
     const start=hip.clone().add(alongTorso(anatomy.shoulderHeight,anatomy.shoulderForward)).add(v(side*anatomy.shoulderWidth,0,0));
     const joint=start.clone().add(v(0,anatomy.upperArm,0));
-    const angle=radians(105*progress);
+    const angle=radians(90*progress);
     const forearm=v(0,Math.cos(angle),-Math.sin(angle));
     const end=joint.clone().addScaledVector(forearm,anatomy.forearm);
     const limb:LimbPose={start,joint,end};
-    limb.rotation=alignHand(limb,side<0?'left':'right',v(1,0,0),v(0,0,1));
+    const handSide=side<0?'left':'right';
+    limb.rotation=forearmGripRotation(limb,handSide,0);
+    limb.forearmRotation=limb.rotation.clone();
+    limb.forearmTwist=forearmGripTwist(limb,handSide,0);
     return limb;
   };
   return {hip,torsoTilt,leftArm:arm(-1),rightArm:arm(1),leftLeg:leg(-1),rightLeg:leg(1)};
