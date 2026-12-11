@@ -15,7 +15,7 @@ export interface Dynamics {
   frictionRatio: number;
   loads: MovingLoad[];
   supported: boolean;
-  supportType: 'feet' | 'feet-and-bench';
+  supportType: 'feet' | 'feet-and-bench' | 'bench';
 }
 const cross=(a:SupportPoint,b:SupportPoint,c:SupportPoint)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
 export function convexHull(points: SupportPoint[]): SupportPoint[] {
@@ -32,6 +32,7 @@ export function supportPolygon(exercise: Exercise, pose: Pose): SupportPoint[] {
     points.push({x:leg.end.x+offset.x,z:leg.end.z+offset.z});
   }
   if(exercise.equipment.includes('incline-bench'))for(const x of [-.30,.30])for(const z of [-.47,.32])points.push({x,z});
+  if(exercise.equipment.includes('flat-bench'))for(const x of [-.24,.24])for(const z of [-.855,.695])points.push({x,z});
   return convexHull(points);
 }
 export function supportMargin(point: Vector3, polygon: SupportPoint[]): number {
@@ -51,7 +52,7 @@ export function analyzeMotion(exercise:Exercise,phase:number,range=1,settings:Mo
   const duration=settings.duration??exercise.duration,dt=.01,h=dt/duration;
   const currentPose=pose??samplePose(exercise,phase,range,settings),before=samplePose(exercise,phase-h,range,settings),after=samplePose(exercise,phase+h,range,settings);
   const points=[before,currentPose,after].map(p=>systemMassPoints(exercise,p,settings));
-  const seated=exercise.equipment.includes('incline-bench');
+  const seated=exercise.equipment.includes('incline-bench'),supine=exercise.equipment.includes('flat-bench');
   if(seated)for(const list of points)list.push({id:'bench',mass:20,position:new Vector3(0,.35,-.08)});
   const reaction=groundReaction(points[0],points[1],points[2],dt),support=supportPolygon(exercise,currentPose);
   const margin=supportMargin(reaction.centerOfPressure,support),frictionRatio=Math.hypot(reaction.force.x,reaction.force.z)/reaction.force.y;
@@ -63,7 +64,7 @@ export function analyzeMotion(exercise:Exercise,phase:number,range=1,settings:Mo
     return {...p,velocity,acceleration,force,power:force.dot(velocity)};
   });
   const planted=(["leftLeg","rightLeg"] as const).every(key=>Math.abs(currentPose[key].end.y-anatomy.ankleHeight)<.002&&before[key].end.distanceTo(after[key].end)/(2*dt)<.002);
-  return {centerOfMass:centerOfMass(points[1]),centerOfPressure:reaction.centerOfPressure,groundForce:reaction.force,support,margin,frictionRatio,loads,supported:planted&&Number.isFinite(margin)&&margin>=.005&&reaction.force.y>0&&frictionRatio<=.7,supportType:seated?'feet-and-bench':'feet'};
+  return {centerOfMass:centerOfMass(points[1]),centerOfPressure:reaction.centerOfPressure,groundForce:reaction.force,support,margin,frictionRatio,loads,supported:(supine||planted)&&Number.isFinite(margin)&&margin>=.005&&reaction.force.y>0&&frictionRatio<=.7,supportType:supine?'bench':seated?'feet-and-bench':'feet'};
 }
 export class BalanceError extends Error {
   constructor(readonly dynamics:Dynamics,readonly exerciseId:string,readonly phase:number){
