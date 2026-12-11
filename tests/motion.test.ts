@@ -40,9 +40,10 @@ test('Supine triceps extension stays face-up with fixed elbows, mirrored arms, a
   for(let frame=0;frame<=100;frame++){
     const pose=samplePose(exercise,frame/100);
     for(const side of ['left','right'] as const){
-      const arm=pose[side+'Arm'];
-      assert.ok(arm.start.distanceTo(first[side+'Arm'].start)<1e-10,'shoulder remains fixed');
-      assert.ok(arm.joint.distanceTo(first[side+'Arm'].joint)<1e-10,'elbow remains fixed');
+      const arm=side==='left'?pose.leftArm:pose.rightArm;
+      const initialArm=side==='left'?first.leftArm:first.rightArm;
+      assert.ok(arm.start.distanceTo(initialArm.start)<1e-10,'shoulder remains fixed');
+      assert.ok(arm.joint.distanceTo(initialArm.joint)<1e-10,'elbow remains fixed');
       assert.ok(Math.abs(arm.start.distanceTo(arm.joint)-anatomy.upperArm)<1e-8);
       assert.ok(Math.abs(arm.joint.distanceTo(arm.end)-anatomy.forearm)<1e-8);
     }
