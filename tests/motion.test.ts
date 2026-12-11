@@ -32,6 +32,28 @@ for (const exercise of exercises) {
   });
 }
 
+test('Supine triceps extension stays face-up with fixed elbows, mirrored arms, and preserved segment lengths', () => {
+  const exercise=exercises.find(e=>e.motion==='supine-triceps-extension')!;
+  const first=samplePose(exercise,0);
+  assert.ok(Math.abs(first.torsoTilt+Math.PI/2)<1e-12);
+  let moved=false;
+  for(let frame=0;frame<=100;frame++){
+    const pose=samplePose(exercise,frame/100);
+    for(const side of ['left','right'] as const){
+      const arm=pose[side+'Arm'];
+      assert.ok(arm.start.distanceTo(first[side+'Arm'].start)<1e-10,'shoulder remains fixed');
+      assert.ok(arm.joint.distanceTo(first[side+'Arm'].joint)<1e-10,'elbow remains fixed');
+      assert.ok(Math.abs(arm.start.distanceTo(arm.joint)-anatomy.upperArm)<1e-8);
+      assert.ok(Math.abs(arm.joint.distanceTo(arm.end)-anatomy.forearm)<1e-8);
+    }
+    assert.ok(Math.abs(pose.leftArm.end.x+pose.rightArm.end.x)<1e-8);
+    assert.ok(Math.abs(pose.leftArm.end.y-pose.rightArm.end.y)<1e-8);
+    assert.ok(Math.abs(pose.leftArm.end.z-pose.rightArm.end.z)<1e-8);
+    moved ||= pose.leftArm.end.distanceTo(first.leftArm.end)>.05;
+  }
+  assert.ok(moved,'forearms move through a meaningful range');
+});
+
 test('Recipes round-trip all presets without changing settings', () => {
   for (const exercise of exercises) {
     const recipe = defaultRecipe(exercise);
