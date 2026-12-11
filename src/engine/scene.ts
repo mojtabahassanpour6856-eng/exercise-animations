@@ -86,10 +86,10 @@ export class ExerciseScene {
     if (changed || cameraChanged || this.camera.position.length() === 0) this.setView(recipe.view);
   }
   setView(view: View) {
-    const seated = this.exercise.motion === 'incline-curl';
-    const target = new THREE.Vector3(0, seated ? .76 : 1.02, 0);
+    const seated = this.exercise.motion === 'incline-curl',supine=this.exercise.motion==='supine-triceps-extension';
+    const target = new THREE.Vector3(0, supine ? .88 : seated ? .76 : 1.02, supine ? -.05 : 0);
     const views = { 'three-quarter': [3.0, 1.35, 4.2], front: [0, .8, 5.1], side: [5.1, .65, 0], back: [-2.9, 1.25, -4.25] };
-    const offset = new THREE.Vector3(...views[view]).multiplyScalar(seated ? .78 : .9);
+    const offset = new THREE.Vector3(...views[view]).multiplyScalar(seated ? .78 : supine ? .95 : .9);
     if (this.exercise.motion === 'shoulder-press' || this.exercise.motion === 'back-squat') offset.multiplyScalar(1.15);
     this.camera.position.copy(target).add(offset); this.controls.target.copy(target); this.controls.update();
   }
