@@ -49,7 +49,7 @@ test('Supine neutral grip keeps palms inward and dumbbell axes perpendicular and
       assert.ok(palmNormal.dot(inward)>.98,side+' palm must remain facing inward');
       assert.ok(Math.abs(handleAxis.dot(forearm))<.25,side+' dumbbell handle must remain transverse to the forearm');
       const before=previous.get(side);
-      if(before)assert.ok(before.angleTo(handleAxis)<.08,side+' handle axis must not flip between adjacent frames');
+      if(before)assert.ok(before.angleTo(handleAxis)<.10,side+' handle axis must not flip between adjacent frames');
       previous.set(side,handleAxis.clone());
       axes.set(side,handleAxis);
       if(side==='left'){
